@@ -57,6 +57,10 @@ a BLAS install can then be gotten i.e. openBLAS
 ```
 vcpkg install openblas
 ```
+install pkgconfig
+```
+ \vcpkg install pkgconf
+```
 
 We can then compile and install magicl:
 ```
