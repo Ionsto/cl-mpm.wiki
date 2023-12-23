@@ -68,3 +68,9 @@ We can then compile and install magicl:
 ```
 This will take a long time on the first install, however it will be instant after.
 If you do not allocate extra dynamic space then it may halt forever.
+
+# GNUplot
+Used for the live plotter
+
+http://www.gnuplot.info/download.html
+Note if using wsl & windows, install the Windows gnuplot, then add it to path.
