@@ -2,7 +2,9 @@ cl-mpm has a couple of main depenancies.
 
 # SBCL
 It requires sbcl with sb-simd enabled
+
 Which can be acquired here: https://www.sbcl.org/
+
 Linux, Windows, and Mac binaries are available
 
 Can be install via package manager:
@@ -13,7 +15,8 @@ In the console we can start a lisp REPL with: ``sbcl --dynamic-space-size 4000``
 
 # Quicklisp
 Quicklisp is the de-facto common lisp package manager, which may be found here: https://www.quicklisp.org
-At the time of writing this is done by using curl:
+
+At the time of writing installation is done by using curl:
 ```
 curl -O https://beta.quicklisp.org/quicklisp.lisp
 sbcl --load quicklisp.lisp
@@ -49,25 +52,10 @@ apt-get install libffi-dev liblapack-dev libblas-dev libgfortran3
 
 ## Windows
 
-I believe the best way of installing libffi on windows with vckpg: https://vcpkg.io/en/getting-started
-```
-vcpkg install libffi:x86-windows
-```
-a BLAS install can then be gotten i.e. openBLAS
-```
-vcpkg install openblas
-```
-install pkgconfig
-```
- \vcpkg install pkgconf
-```
+Personally I use WSL to use SBCL on windows, however it is possible to run SBCL nativly.
+Magicl currently doesn't run on windows due to a bug in a dependancy.
 
-We can then compile and install magicl:
-```
-(ql:quickload :magicl)
-```
-This will take a long time on the first install, however it will be instant after.
-If you do not allocate extra dynamic space then it may halt forever.
+I suspect it is possible to run the full stack of SBCL/MAGICL/BLAS through MYSYS2 however I havn't checked this in detail https://www.msys2.org/. 
 
 # GNUplot
 Used for the live plotter
