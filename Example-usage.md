@@ -62,6 +62,14 @@ So the general simple form is:
     :initform default-value)))
 ```
 There's loads of other features but these are the most general ones.
+The initargs help us initialise material points later:
+```common-lisp
+(make-instance 'particle-reulaux
+               :friction-angle (/ pi 6)
+               :coheasion 100d3 ;; 100 x 10^3
+               :rho-e 0.6d0)
+             ;;^^^^^^^ -> the names we gave for the initarg are what we put before the value we want to initialise the slot with
+```
 
 
 ## Setting up the constitutive function
@@ -71,9 +79,8 @@ The constitutive model is called with a particle, a strain (trial) and a timeste
 Assuming that you've go a function ```reuleaux``` that takes in:
 ```(strain, Young's modulus, Possion's ratio, Friction angle, Cohesion, rho-e)```
 and returns just the elastic strain
-```(elastic-strain) ```
-we can make use of the ```linear-elastic`` function in ```cl-mpm/constitutive``` to calculate the final stress which we return.
-```
+`(elastic-strain)`
+we can make use of the `linear-elastic` function in ```cl-mpm/constitutive``` to calculate the final stress which we return.
 
 ```common-lisp
 (defmethod cl-mpm/particle:constitutive-model ((mp particle-reuleaux) strain dt)
@@ -90,8 +97,7 @@ we can make use of the ```linear-elastic`` function in ```cl-mpm/constitutive```
    (cl-mpm/particle:particle-E mp)
    (cl-mpm/particle:particle-nu mp)))
 ```
+
 Note because the linear elastic particle and its accessors are in the ```cl-mpm/particle``` package we have to specify this with `cl-mpm/particle:` before calling them.
 And the linear-elastic constitutive model is held in the `cl-mpm/constitutive` package so it needs to be qualified as well.
 Note that this update scheme is adjusting the particles internal (particle-strain mp) measure and then calculating that - the constitutive models may statefully change the material point passed in!
-
-If you were to put this in a file 
