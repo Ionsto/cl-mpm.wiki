@@ -87,11 +87,11 @@ we can make use of the `linear-elastic` function in ```cl-mpm/constitutive``` to
   (setf
    (cl-mpm/particle:mp-strain mp)
    (reuleaux strain
-                  (cl-mpm/particle:particle-E mp)
-                  (cl-mpm/particle:particle-nu mp)
-                  (particle-friction-angle mp)
-                  (particle-cohesion mp)
-                  (particle-rho-e mp)))
+             (cl-mpm/particle:particle-E mp)
+             (cl-mpm/particle:particle-nu mp)
+             (particle-friction-angle mp)
+             (particle-cohesion mp)
+             (particle-rho-e mp)))
   (cl-mpm/constitutive:linear-elastic
    (cl-mpm/particle:mp-strain mp)
    (cl-mpm/particle:particle-E mp)
