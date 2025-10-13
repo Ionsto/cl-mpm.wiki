@@ -15,16 +15,26 @@ For an explicit scheme this may be implemented as:
 * Map forces to grid
 * Solve for acceleration F = MA, and update velocity v += dT * F/M
 * Map velocity & acceleration back to particles (G2P)
-* Update particle velocity & location 
+* Update particle velocity & location
 
-# Stress update algorithm
-## Update stress first
+For an implicit scheme this is generally reduced to
+* Reset grid
+* While residual > tolarance
+* * Update stress, map forces (P2G)
+* * Compute residual
+* * Update displacements (I.e. Newton's algorithm)
+* Update particle location, update converged state variables (G2P)
+
+# Explicit MPM
+The explicit MPM is limited to solving dynamics problems.
+## Stress update algorithm
+### Update stress first
 One option of updating stress is to do it after the first velocity map step.
 This tends to cause energy accumulation over time - however it is fast.
 
-## Update stress last
+### Update stress last
 By updating the stress after moving the MPs (at the end of the step) USL schemes tend to dissipate energy.
 
 
-## Modified-Update stress last
+### Modified-Update stress last
 MUSL does a second round of momentum mapping at the end of the step and uses the newly mapped velocities to calculate stress - MUSL schemes tend to perform better than USL but are expensive due to the double mapping.
