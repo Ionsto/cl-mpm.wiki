@@ -52,10 +52,12 @@ apt-get install libffi-dev liblapack-dev libblas-dev libgfortran3
 
 ## Windows
 
-Personally I use WSL to use SBCL on windows, however it is possible to run SBCL nativly.
-Magicl currently doesn't run on windows due to a bug in a dependancy.
+Although I personally use WSL (and therefore a true Linux setup) to run SBCL on a Windows machine, it is possible to run SBCL natively on Windows.
+Magicl currently doesn't work well on Windows due to a bug in a dependency (osicat), and also uses some Linux-specific tooling under the hood.
+Additionally, the MPI library cl-mpi may not be well-suited to Windows as it additionally requires an (mpi-enabled) C compiler.
 
-I suspect it is possible to run the full stack of SBCL/MAGICL/BLAS through MYSYS2 however I havn't checked this in detail https://www.msys2.org/. 
+It is possible to run the full stack of SBCL/MAGICL/BLAS through MSYS2 (which solves the compiler/tooling issue), and then use the Windows tool vcpkg to manage the BLAS, LAPACK, and libffi libraries.
+It should also be possible to use vcpkg to deal with MPI, although I have not checked this.
 
 # GNUplot
 Used for the live plotter
